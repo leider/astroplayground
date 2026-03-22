@@ -1,0 +1,11 @@
+---
+import License from '../../../../oss/components/License.astro';
+const {
+  contentPath = '/licenses/apache.txt',  // public/ path
+} = Astro.props;
+---
+
+<License
+    localizedLicenseText="Lizenztext"
+    contentPath={contentPath}
+/>

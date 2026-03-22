@@ -1,0 +1,26 @@
+[
+  {
+    "name": "some library",
+    "url": "http://www.example.org",
+    "licenseName": "Apache Commons License",
+    "licenseLink": "#apache-commons-license"
+  },
+  {
+    "name": "some library with a very long name and a version number 332.99.000ab",
+    "url": "http://www.example.org",
+    "licenseName": "Apache Commons License",
+    "licenseLink": "#apache-commons-license"
+  },
+  {
+    "name": "some library",
+    "url": "http://www.example.org",
+    "licenseName": "Apache Commons License",
+    "licenseLink": "#apache-commons-license"
+  },
+  {
+    "name": "some library",
+    "url": "http://www.example.org",
+    "licenseName": "Apache Commons License",
+    "licenseLink": "#apache-commons-license"
+  }
+]

@@ -1,0 +1,10 @@
+---
+import Component from '../../../../oss/components/Component.astro';
+const {
+    dataPath = '',  // public/ path
+} = Astro.props;
+---
+<Component
+    localizedUsedLibrariesText='Verwendete Bibliotheken'
+    dataPath={dataPath}
+/>

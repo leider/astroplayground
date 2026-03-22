@@ -1,0 +1,61 @@
+---
+import path from "node:path";
+import {readFileSync} from "node:fs";
+const {
+    localizedUsedLibrariesText = 'Verwendete Bibliotheken',
+    dataPath = '',  // public/ path
+} = Astro.props;
+const absPath = path.join(process.cwd(), 'src/oss/data', `${dataPath}.json`);
+const data = JSON.parse(readFileSync(absPath, 'utf8')) as {
+    "name": string;
+    "url": string;
+    "licenseName": string;
+    "licenseLink": string;
+}[];
+---
+<details>
+  <summary>{localizedUsedLibrariesText}</summary>
+    {data.map(item =>
+        <div class="lib-entry">
+          <!-- Row 1: Name + Source -->
+          <div class="row">
+            <span class="lib-name">{item.name}</span>
+            <a href={item.url} class="lib-link" target="_blank" rel="noopener">More Info...</a>
+          </div>
+
+          <!-- Row 2: License (separate row) -->
+          <div class="row license-row">
+            <span class="label">License:</span>
+            <a href={item.licenseLink} class="license-link">{item.licenseName}</a>
+          </div>
+        </div>
+    )}
+</details>
+
+
+<style>
+    .lib-entry {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .row {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .license-row {
+        margin-top: 0;
+        font-size: 80%;
+    }
+
+    .lib-name {
+        font-weight: 600;
+    }
+
+    .label {
+        font-weight: 500;
+    }
+</style>

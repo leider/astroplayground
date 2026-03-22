@@ -1,0 +1,16 @@
+---
+import {readFileSync} from "node:fs";
+import path from "node:path";
+
+const {
+    localizedLicenseText = 'License Text',
+    contentPath = '/licenses/apache.txt',  // public/ path
+} = Astro.props;
+const absPath = path.join(process.cwd(), 'src/oss', contentPath);
+const licenseText = readFileSync(absPath, 'utf8');
+---
+
+<details>
+  <summary>{localizedLicenseText}</summary>
+  <pre>{licenseText}</pre>
+</details>
